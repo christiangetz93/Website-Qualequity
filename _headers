@@ -1,0 +1,16 @@
+# Sicherheits- und Cache-Header für Netlify (wird beim Deploy automatisch ausgewertet)
+#
+# WICHTIG: Die Content-Security-Policy erlaubt nur Inhalte von dieser Domain – plus plausible.io
+# für die optionale Webanalyse. Werden später externe Skripte, Schriften, Videos, Karten oder
+# Terminbuchungs-Widgets eingebunden, muss die Policy hier erweitert werden, sonst blockiert der
+# Browser diese Inhalte. (Und: jede neue Einbindung gehört auch in die Datenschutzerklärung.)
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://plausible.io; connect-src 'self' https://plausible.io; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'
+
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable

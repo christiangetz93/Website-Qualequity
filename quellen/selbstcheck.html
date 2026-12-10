@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<!-- Quelle für assets/qualequity-selbstcheck.pdf – erzeugen mit: python3 quellen/build.py -->
+<title>5-Punkte-Selbstcheck – Ist Ihr Managementsystem auditfähig? | Qualequity</title>
+<style>
+@font-face{font-family:'Inter';font-weight:100 900;src:url(../assets/fonts/inter-latin-wght-normal.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-weight:100 900;src:url(../assets/fonts/fraunces-latin-opsz-normal.woff2) format('woff2')}
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{width:210mm;height:297mm;position:relative;overflow:hidden;background:#fff;color:#1B211E;font-family:'Inter',sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+a{color:inherit;text-decoration:none}
+.band{display:flex;align-items:center;justify-content:space-between;background:#123A66;color:#fff;padding:7mm 18mm 6.5mm}
+.brand{display:flex;align-items:center;gap:4mm}
+.mark{width:12.5mm;height:12.5mm;border-radius:2.8mm;background:#F7F5F0;display:flex;align-items:center;justify-content:center}
+.mark svg{width:10.4mm;height:10.4mm;display:block}
+.wm{font-weight:650;font-size:17pt;letter-spacing:-.012em;line-height:1}
+.claim{font-family:'Fraunces',serif;font-size:9.5pt;color:#C9D6E4;margin-top:1.6mm}
+.contact{text-align:right;font-size:8.6pt;line-height:1.65;color:#C9D6E4}
+.contact a{color:#fff}
+.bar{height:2.4mm;border-top:.8mm solid #fff;background-clip:content-box;background:linear-gradient(90deg,#123A66 0 25%,#2FA84D 0 50%,#F2900E 0 75%,#A31249 0)}
+main{padding:8.5mm 18mm 0}
+h1{font-family:'Fraunces',serif;font-weight:500;font-size:25pt;line-height:1.1;letter-spacing:-.01em;margin:0 0 2mm}
+.sub{font-size:13pt;font-weight:600;color:#123A66;margin:0 0 4mm}
+.intro{font-size:9.8pt;line-height:1.55;color:#4B534E;margin:0 0 5.5mm}
+ol{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:8mm 8mm 1fr;align-items:start;padding:3mm 0;border-top:.3mm solid #DEDACE}
+li:last-child{border-bottom:.3mm solid #DEDACE}
+.box{width:5.4mm;height:5.4mm;border:.45mm solid #123A66;border-radius:1mm;margin-top:.2mm}
+.num{font-family:'Fraunces',serif;font-weight:600;font-size:10pt;color:#1B4E86;margin-top:.4mm}
+.q{font-weight:600;font-size:10.8pt;line-height:1.35;margin:0 0 1mm}
+.d{font-size:9.3pt;line-height:1.5;color:#4B534E;margin:0}
+.grid{display:grid;grid-template-columns:1.45fr 1fr;gap:5mm;margin-top:5mm}
+.panel{border-radius:3mm;padding:4.5mm 5mm}
+.panel h2{font-family:'Inter',sans-serif;font-size:10.2pt;font-weight:700;color:#123A66;margin:0 0 2.6mm}
+.result{background:#EFEBE2}
+.result dl{display:grid;grid-template-columns:19mm 1fr;gap:1.3mm 3mm;margin:0;font-size:9.2pt;line-height:1.45}
+.result dt{font-weight:600}
+.result dd{margin:0;color:#4B534E}
+.note{background:#E9EFF6;border:.3mm solid #CFDBEA}
+.note p{margin:0;font-size:9.2pt;line-height:1.5}
+.cta{margin-top:5.5mm}
+.cta h2{font-family:'Fraunces',serif;font-weight:500;font-size:14.5pt;margin:0 0 1.6mm}
+.cta p{font-size:9.6pt;line-height:1.5;color:#4B534E;margin:0 0 2.6mm}
+.cta .links{font-size:9.8pt;font-weight:600;color:#123A66}
+footer{position:absolute;left:18mm;right:18mm;bottom:9mm;display:flex;justify-content:space-between;gap:6mm;padding-top:3mm;border-top:.3mm solid #DEDACE;font-size:7.6pt;color:#646B64}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="brand">
+    <div class="mark">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <g transform="translate(4.55 1.85) scale(.9)">
+          <path d="M23.8 66.4A32 32 0 0 1 50 16" fill="none" stroke="#123A66" stroke-width="13" stroke-linecap="round"/>
+          <path d="M50 16A32 32 0 0 1 76.2 66.4" fill="none" stroke="#2FA84D" stroke-width="13" stroke-linecap="round"/>
+          <path d="M54 60L35 74L54 88L47 74Z" fill="#F2900E"/>
+          <line x1="58" y1="66" x2="83" y2="91" stroke="#A31249" stroke-width="13" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </div>
+    <div><div class="wm">Qualequity</div><div class="claim">Management mit Substanz.</div></div>
+  </div>
+  <div class="contact">
+    <a href="https://www.qualequity.de/">qualequity.de</a><br>
+    <a href="mailto:christian.getz@qualequity.de">christian.getz@qualequity.de</a>
+  </div>
+</header>
+<div class="bar"></div>
+
+<main>
+  <h1>5-Punkte-Selbstcheck</h1>
+  <p class="sub">Ist Ihr Managementsystem auditfähig?</p>
+  <p class="intro">Fünf Fragen für eine ehrliche erste Einschätzung, wo Ihr Managementsystem heute steht – kein Ersatz für ein internes Audit. Setzen Sie einen Haken, wenn Sie guten Gewissens mit Ja antworten können.</p>
+
+  <ol>
+    <li><span class="box"></span><span class="num">01</span><div><p class="q">Werden Ihre Prozesse gelebt – nicht nur dokumentiert?</p><p class="d">Dokumente allein bestehen kein Audit. Prüfen Sie stichprobenartig, ob im Alltag tatsächlich so gearbeitet wird, wie es in Ihren Prozessbeschreibungen steht.</p></div></li>
+    <li><span class="box"></span><span class="num">02</span><div><p class="q">Sind die Verantwortlichkeiten für alle im Team klar?</p><p class="d">Jede Rolle im Managementsystem sollte einer konkreten Person zugeordnet sein – einschließlich Vertretung bei Abwesenheit.</p></div></li>
+    <li><span class="box"></span><span class="num">03</span><div><p class="q">Finden interne Audits statt – und werden die Ergebnisse nachverfolgt?</p><p class="d">Ein internes Audit ohne Maßnahmenverfolgung bleibt wirkungslos. Entscheidend ist, was danach passiert.</p></div></li>
+    <li><span class="box"></span><span class="num">04</span><div><p class="q">Sind Risiken und Chancen systematisch erfasst?</p><p class="d">Nicht als einmalige Übung zur Zertifizierung, sondern als lebendige Übersicht, die regelmäßig aktualisiert wird.</p></div></li>
+    <li><span class="box"></span><span class="num">05</span><div><p class="q">Ist Ihre Managementbewertung aktuell und wirksam?</p><p class="d">Die Normen verlangen Managementbewertungen in geplanten Abständen – in der Praxis mindestens einmal jährlich. Entscheidend ist, dass daraus konkrete Entscheidungen und Maßnahmen folgen.</p></div></li>
+  </ol>
+
+  <div class="grid">
+    <section class="panel result">
+      <h2>So lesen Sie das Ergebnis</h2>
+      <dl>
+        <dt>4–5 Haken</dt><dd>Solide Basis – jetzt geht es um Feinschliff und Wirksamkeit.</dd>
+        <dt>2–3 Haken</dt><dd>Es gibt konkrete Ansatzpunkte für die nächste Verbesserung.</dd>
+        <dt>0–1 Haken</dt><dd>Ein strukturierter Neuaufbau ist vermutlich effizienter als weiteres Nachbessern.</dd>
+      </dl>
+    </section>
+    <section class="panel note">
+      <h2>Aktuell: neue Normversionen</h2>
+      <p>ISO 9001:2026 und ISO 14001:2026 sind erschienen. Für bestehende Zertifikate gilt jeweils eine Übergangsfrist von drei Jahren. Ist die Umstellung bei Ihnen schon eingeplant?</p>
+    </section>
+  </div>
+
+  <section class="cta">
+    <h2>Unsicher, wo Sie stehen?</h2>
+    <p>Lassen Sie uns in einem unverbindlichen Erstgespräch gemeinsam draufschauen – rund 30 Minuten, kostenfrei und ohne Verkaufsdruck.</p>
+    <p class="links"><a href="mailto:christian.getz@qualequity.de">christian.getz@qualequity.de</a> &nbsp;·&nbsp; <a href="tel:+4915168566196">+49 151 68566196</a> &nbsp;·&nbsp; <a href="https://www.qualequity.de/#kontakt">qualequity.de</a></p>
+  </section>
+</main>
+
+<footer>
+  <span>Qualequity · Christian Getz · Raderbroicher Straße 6a · 41564 Kaarst</span>
+  <span>Managementsysteme, die wirklich funktionieren.</span>
+</footer>
+</body>
+</html>

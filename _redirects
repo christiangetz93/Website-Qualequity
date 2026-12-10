@@ -1,0 +1,9 @@
+# Netlify-Weiterleitungen (wird beim Deploy automatisch ausgewertet)
+
+# Alte Animations-Entwürfe nicht öffentlich ausliefern – die Dateien bleiben im Repository erhalten.
+/experimental.html       /           301!
+/experimental_v02.html   /           301!
+
+# Interne Dateien (Quellen für PDF/Bilder, Projektdoku) nicht ausliefern
+/quellen/*               /404.html   404!
+/README.md               /404.html   404!

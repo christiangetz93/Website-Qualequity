@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<!-- Quelle für og-image.png (1200 × 630) – erzeugen mit: python3 quellen/build.py -->
+<title>OG-Bild Qualequity</title>
+<style>
+@font-face{font-family:'Inter';font-weight:100 900;src:url(../assets/fonts/inter-latin-wght-normal.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-weight:100 900;src:url(../assets/fonts/fraunces-latin-opsz-normal.woff2) format('woff2')}
+html,body{margin:0}
+body{position:relative;width:1200px;height:630px;overflow:hidden;background:#F7F5F0;color:#1B211E;font-family:'Inter',sans-serif}
+.dots{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(18,58,102,.08) 1.3px,transparent 1.3px);background-size:28px 28px;-webkit-mask-image:linear-gradient(to bottom,#000,transparent 85%);mask-image:linear-gradient(to bottom,#000,transparent 85%)}
+.bar{position:absolute;left:0;right:0;bottom:0;height:12px;background:linear-gradient(90deg,#123A66 0 25%,#2FA84D 0 50%,#F2900E 0 75%,#A31249 0)}
+.txt{position:absolute;left:80px;top:74px;width:680px}
+.eyebrow{display:flex;align-items:center;gap:14px;font-size:17px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#1B4E86}
+.eyebrow::before{content:'';width:34px;height:4px;border-radius:2px;background:linear-gradient(90deg,#123A66 0 25%,#2FA84D 0 50%,#F2900E 0 75%,#A31249 0)}
+h1{font-family:'Fraunces',serif;font-weight:500;font-size:68px;line-height:1.08;letter-spacing:-.015em;margin:26px 0 24px}
+h1 em{font-style:normal;color:#1B4E86}
+.sub{font-size:25px;line-height:1.45;color:#4B534E;margin:0}
+.foot{position:absolute;left:80px;bottom:60px;display:flex;align-items:center;gap:14px}
+.foot svg{width:46px;height:46px}
+.wm{font-weight:650;font-size:31px;letter-spacing:-.012em;color:#123A66}
+.url{font-size:21px;color:#646B64;margin-left:16px}
+.tile{position:absolute;right:88px;top:120px;width:330px;height:330px;border-radius:66px;background:#fff;border:1px solid #DEDACE;box-shadow:0 34px 70px -34px rgba(27,33,30,.30);display:flex;align-items:center;justify-content:center}
+.tile svg{width:240px;height:240px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="qmark" viewBox="0 0 100 100">
+      <path d="M23.8 66.4A32 32 0 0 1 50 16" fill="none" stroke="#123A66" stroke-width="13" stroke-linecap="round"/>
+      <path d="M50 16A32 32 0 0 1 76.2 66.4" fill="none" stroke="#2FA84D" stroke-width="13" stroke-linecap="round"/>
+      <path d="M54 60L35 74L54 88L47 74Z" fill="#F2900E"/>
+      <line x1="58" y1="66" x2="83" y2="91" stroke="#A31249" stroke-width="13" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+<div class="dots"></div>
+<div class="txt">
+  <div class="eyebrow">Managementsystem-Beratung für den Mittelstand</div>
+  <h1>Managementsysteme, die <em>wirklich</em> funktionieren.</h1>
+  <p class="sub">Qualität · Umwelt · Energie · Risiko<br>ISO 9001 · 14001 · 50001 · 31000</p>
+</div>
+<div class="foot">
+  <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#qmark"/></svg>
+  <span class="wm">Qualequity</span>
+  <span class="url">qualequity.de</span>
+</div>
+<div class="tile"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#qmark"/></svg></div>
+<div class="bar"></div>
+</body>
+</html>
