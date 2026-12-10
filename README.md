@@ -14,7 +14,7 @@ Statische Website (HTML/CSS, kein Build-Schritt nötig), gehostet auf Netlify.
 | `assets/fonts/` | Inter + Fraunces, lokal ausgeliefert (SIL OFL 1.1) – keine Verbindung zu Google Fonts |
 | `assets/qualequity-selbstcheck.pdf` | 5-Punkte-Selbstcheck (Download) |
 | `og-image.png`, `favicon*`, `apple-touch-icon.png`, `assets/img/` | Vorschaubild und Icons |
-| `quellen/` | Quellen für PDF, Vorschaubild und Icons + `build.py` (wird nicht ausgeliefert) |
+| `quellen/` | Quellen für PDF, Vorschaubild und Icons, Logo-Master `logo.svg` (Zeichen + Schriftzug) + `build.py` (wird nicht ausgeliefert) |
 | `_headers`, `_redirects` | Netlify-Konfiguration (Sicherheits-Header, Weiterleitungen) |
 | `robots.txt`, `sitemap.xml` | Suchmaschinen |
 | `experimental*.html` | Alte Animations-Entwürfe – im Repository behalten, live per `_redirects` gesperrt |
@@ -42,11 +42,34 @@ Das Kontaktformular funktioniert nur auf Netlify (lokal erscheint die Fehlermeld
 - [ ] Nebentätigkeit mit dem Arbeitgeber geklärt.
 
 **Inhalte**
-- [ ] Echte Logo-Datei (SVG) einsetzen – aktuell ist das Q-Zeichen nachgebaut.
+- [ ] Logo: Die Website nutzt eine originalgetreue Vektorisierung des Logos (`quellen/logo.svg`). Falls eine Original-Vektordatei (SVG, AI, EPS) existiert, zum Abgleich bereitstellen.
 - [ ] Authentisches Porträtfoto statt „CG“-Platzhalter im Bereich „Über mich“.
 - [ ] Belegbare Nachweise ergänzen (z. B. Auditor-Qualifikationen, Berufsjahre) – nur, was nachweisbar ist.
 - [ ] Antwortzeit („zwei Werktage“) und „Erstgespräch kostenfrei, ca. 30 Minuten“ bestätigen oder anpassen.
 - [ ] FAQ „Wie gut sind Sie neben Ihrer Haupttätigkeit erreichbar?“ bestätigen – vor allem, dass Vor-Ort-Termine verbindlich planbar sind.
+- [ ] Regionsangabe bestätigen: „vor Ort in NRW, deutschlandweit per Video“ (Meta-Beschreibung und FAQ „Arbeiten Sie vor Ort oder remote?“).
+
+## Sichtbarkeit in Google und KI-Suche
+
+Google (AI Overviews, KI-Modus), ChatGPT, Perplexity und Copilot greifen auf dieselben Grundlagen zurück wie die klassische Suche: Die Seite muss crawlbar und indexiert sein, und die Inhalte müssen Fragen besser beantworten als andere Seiten. Eine spezielle „KI-Optimierung“ wie `llms.txt` ist laut Google nicht nötig.
+
+**Technisch (erledigt)**
+- `robots.txt` lässt alle Suchmaschinen und KI-Suchdienste zu (Googlebot, Bingbot, OAI-SearchBot, PerplexityBot …). Nicht einschränken, sonst fehlt die Seite in deren Antworten.
+- Keine `nosnippet`-/`max-snippet`-Sperren, Canonical und `sitemap.xml` gesetzt, schnelle statische Seite.
+- Strukturierte Daten (JSON-LD im `<head>` von `index.html`): Unternehmen mit Adresse, Einzugsgebiet, Logo und Leistungen sowie Person und Website. Sie müssen zum sichtbaren Inhalt passen.
+
+**Nach dem Livegang (einmalig)**
+- [ ] Google Search Console: Domain-Property `qualequity.de` anlegen, `sitemap.xml` einreichen, die Startseite per URL-Prüfung zur Indexierung anmelden.
+- [ ] Bing Webmaster Tools: Website aus der Search Console importieren (Bing ist eine wichtige Datenquelle für Copilot und die Websuche von ChatGPT).
+- [ ] Google-Unternehmensprofil: Kategorie „Unternehmensberater“, als Unternehmen mit Einzugsgebiet ohne öffentliche Adresse (z. B. Düsseldorf, Rhein-Kreis Neuss, NRW), Leistungen, Website, Logo (`assets/img/qualequity-logo.png`) und Porträtfoto. Name, Adresse und Telefonnummer überall identisch schreiben.
+- [ ] Bing Places: Profil aus dem Google-Unternehmensprofil importieren.
+- [ ] LinkedIn-Profil (ggf. auch Unternehmensseite) mit Link zur Website. Die Profil-URLs anschließend im JSON-LD als `sameAs` ergänzen (Unternehmen und Person).
+
+**Laufend**
+- [ ] Nach abgeschlossenen Projekten um eine Google-Bewertung bitten; Referenzen nur mit Freigabe veröffentlichen.
+- [ ] Erwähnungen mit Link aufbauen: IHK Mittlerer Niederrhein, Wirtschaftsförderung, Fach- und Beraterverzeichnisse, Netzwerke, Fachbeiträge und Vorträge.
+- [ ] Inhalte ausbauen: eigene Seiten je Leistung sowie Ratgeberartikel zu konkreten Fragen (z. B. Umstellung auf ISO 9001:2026, Energieeffizienzgesetz und ISO 50001, Aufwand einer Zertifizierung, internes Audit) – mit Autor, Datum und Praxisbezug.
+- [ ] Messen: Search Console (Leistungsbericht inkl. generativer KI-Funktionen), Bing Webmaster Tools und – falls aktiviert – Webanalyse (Verweise von chatgpt.com, perplexity.ai, copilot.microsoft.com, gemini.google.com).
 
 ## Webanalyse (optional)
 
@@ -67,3 +90,4 @@ python3 quellen/build.py
 - Neue externe Einbindungen (Skripte, Videos, Karten, Terminbuchung) brauchen eine Anpassung der Content-Security-Policy in `_headers` **und** einen Abschnitt in der Datenschutzerklärung.
 - Die Schriften liegen lokal in `assets/fonts/`; bitte keine Google-Fonts-Links einbauen.
 - Nach inhaltlichen Änderungen `lastmod` in `sitemap.xml` aktualisieren.
+- Ändern sich Leistungen, Adresse oder Telefonnummer, auch die strukturierten Daten (JSON-LD im `<head>` von `index.html`) anpassen.

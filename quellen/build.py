@@ -6,6 +6,7 @@
   favicon-96.png                         <- favicon.svg
   apple-touch-icon.png (180 x 180)       <- quellen/apple-touch-icon.svg
   assets/img/qualequity-zeichen-512.png  <- quellen/zeichen.svg
+  assets/img/qualequity-logo.png         <- quellen/logo.svg (Logo-Master, Zeichen + Schriftzug)
 
 Voraussetzung:  pip install playwright  &&  python3 -m playwright install chromium
 Aufruf (im Projektordner):  python3 quellen/build.py
@@ -21,10 +22,11 @@ from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
-ICONS = [
-    (96, "favicon.svg", "favicon-96.png"),
-    (180, "quellen/apple-touch-icon.svg", "apple-touch-icon.png"),
-    (512, "quellen/zeichen.svg", "assets/img/qualequity-zeichen-512.png"),
+ICONS = [  # (Breite, Höhe, Quelle, Ziel)
+    (96, 96, "favicon.svg", "favicon-96.png"),
+    (180, 180, "quellen/apple-touch-icon.svg", "apple-touch-icon.png"),
+    (512, 512, "quellen/zeichen.svg", "assets/img/qualequity-zeichen-512.png"),
+    (640, 615, "quellen/logo.svg", "assets/img/qualequity-logo.png"),
 ]
 
 
@@ -85,17 +87,17 @@ def main():
 
         # 3) Icons
         (ROOT / "assets" / "img").mkdir(parents=True, exist_ok=True)
-        for size, src, out in ICONS:
-            page = browser.new_page(viewport={"width": size, "height": size}, device_scale_factor=1)
+        for w, h, src, out in ICONS:
+            page = browser.new_page(viewport={"width": w, "height": h}, device_scale_factor=1)
             page.set_content(f'<html><body style="margin:0;background:transparent">'
-                             f'<img src="{base}/{src}" width="{size}" height="{size}" style="display:block"></body></html>')
+                             f'<img src="{base}/{src}" width="{w}" height="{h}" style="display:block"></body></html>')
             page.wait_for_load_state("networkidle")
             page.screenshot(path=str(ROOT / out), omit_background=True)
             page.close()
 
         browser.close()
     httpd.shutdown()
-    print("Fertig:", pdf_path.relative_to(ROOT), "og-image.png", ", ".join(o for _, _, o in ICONS))
+    print("Fertig:", pdf_path.relative_to(ROOT), "og-image.png", ", ".join(o for *_, o in ICONS))
 
 
 if __name__ == "__main__":

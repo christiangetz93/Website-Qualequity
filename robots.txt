@@ -1,3 +1,6 @@
+# Alle Suchmaschinen und KI-Suchdienste sind bewusst zugelassen
+# (u. a. Googlebot, Bingbot, OAI-SearchBot, PerplexityBot).
+# Sperren hier verringern die Sichtbarkeit in Google, Bing, ChatGPT & Co.
 User-agent: *
 Allow: /
 
